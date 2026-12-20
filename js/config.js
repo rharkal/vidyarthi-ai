@@ -124,6 +124,15 @@
       const uniqueKeys = Array.from(new Set(keyList));
       this.keys = uniqueKeys;
 
+      // Clear stale invalid/cooldown flags for saved keys so freshly pasted keys start clean
+      this.keys.forEach(k => {
+        const stats = this.getOrCreateStats(k);
+        stats.status = 'ok';
+        stats.rateLimitedUntil = 0;
+        delete stats.reason;
+      });
+      this.saveStats();
+
       try {
         localStorage.setItem(STORAGE_KEYS.API_KEYS, JSON.stringify(this.keys));
       } catch (err) {
@@ -422,6 +431,33 @@
     /**
      * Test an API key quickly using a tiny countTokens / generateContent prompt
      */
+    /**
+     * List generateContent-capable models available to a given API key
+     */
+    async fetchSupportedModels(key) {
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models';
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: { 'x-goog-api-key': key }
+      });
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        const errMsg = errorData.error?.message || `HTTP ${response.status} ${response.statusText}`;
+        const err = new Error(errMsg);
+        err.status = response.status;
+        throw err;
+      }
+      const data = await response.json();
+      const models = Array.isArray(data.models) ? data.models : [];
+      return models
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map(m => (m.name || '').replace(/^models\//, ''))
+        .filter(Boolean);
+    }
+
+    /**
+     * Test an API key quickly; if selected model fails with 404/400, probe models.list for a working Flash model
+     */
     async testApiKey(key) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${this.model}:generateContent`;
       const payload = {
@@ -443,6 +479,18 @@
         const errMsg = errorData.error?.message || `HTTP ${response.status} ${response.statusText}`;
         const err = new Error(errMsg);
         err.status = response.status;
+
+        // If selected model is unavailable on this key (404/400), check models.list to see what models the key has
+        if (response.status === 404 || response.status === 400) {
+          try {
+            const supported = await this.fetchSupportedModels(key);
+            const flashAlt = supported.find(m => m.includes('flash') && !m.includes('image') && !m.includes('tts'));
+            if (flashAlt) {
+              err.suggestedModel = flashAlt;
+              err.message = `${errMsg} (Try switching model to "${flashAlt}")`;
+            }
+          } catch (listErr) {}
+        }
         throw err;
       }
 

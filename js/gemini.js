@@ -51,11 +51,68 @@ CORE INSTRUCTIONS:
     }
 
     /**
-     * Prepare visual pages inlineData parts with smart page selection.
+     * Downscale & compress a JPEG data URL in memory for fast Gemini Vision upload
+     * Caches result on page._visionBase64 for the current session.
+     */
+    async compressImageForVision(pageObj, maxWidth = 1024, quality = 0.72) {
+      if (!pageObj || !pageObj.imageBase64) return '';
+      if (pageObj._visionBase64) return pageObj._visionBase64;
+
+      const raw = this.cleanBase64(pageObj.imageBase64);
+      if (typeof document === 'undefined' || typeof Image === 'undefined') {
+        return raw;
+      }
+
+      try {
+        const compressed = await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              if (img.width <= maxWidth && img.height <= maxWidth && raw.length < 280000) {
+                resolve(raw);
+                return;
+              }
+              const maxDim = Math.max(img.width, img.height);
+              const scale = maxDim > maxWidth ? (maxWidth / maxDim) : 1;
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) {
+                resolve(raw);
+                return;
+              }
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              const cleanOut = this.cleanBase64(canvas.toDataURL('image/jpeg', quality));
+              canvas.width = 0;
+              canvas.height = 0;
+              resolve(cleanOut && cleanOut.length < raw.length ? cleanOut : raw);
+            } catch (err) {
+              resolve(raw);
+            }
+          };
+          img.onerror = () => resolve(raw);
+          img.src = pageObj.imageBase64;
+        });
+        if (compressed) {
+          pageObj._visionBase64 = compressed;
+        }
+        return compressed || raw;
+      } catch (e) {
+        return raw;
+      }
+    }
+
+    /**
+     * Prepare visual pages inlineData parts with smart page selection + fast compression.
      * Supports number (legacy maxPages) or options:
      * { mode: 'full' | 'current' | 'range', currentPageIndex: 0, rangeStart: 1, rangeEnd: 8, maxPages: 8 }
      */
-    prepareVisualPageParts(pages, options = {}) {
+    async prepareVisualPageParts(pages, options = {}) {
       if (!pages || !Array.isArray(pages) || pages.length === 0) {
         return [];
       }
@@ -112,9 +169,11 @@ CORE INSTRUCTIONS:
       }
 
       const parts = [];
-      selected.forEach(p => {
-        const rawData = this.cleanBase64(p && p.imageBase64);
+      for (const p of selected) {
+        const rawData = await this.compressImageForVision(p);
         if (rawData) {
+          const pageNo = p && p.pageNumber ? p.pageNumber : (pages.indexOf(p) + 1);
+          parts.push({ text: `[Textbook Page ${pageNo}]` });
           parts.push({
             inlineData: {
               mimeType: 'image/jpeg',
@@ -122,7 +181,7 @@ CORE INSTRUCTIONS:
             }
           });
         }
-      });
+      }
 
       return parts;
     }
@@ -257,7 +316,7 @@ CORE INSTRUCTIONS:
      * @returns {Promise<Object>} { slides: [...], summary: string }
      */
     async generateLessonSlides(chapterMeta, chapterPages, languagePreference = 'en', pageOptions = {}) {
-      const pageParts = this.prepareVisualPageParts(chapterPages, pageOptions);
+      const pageParts = await this.prepareVisualPageParts(chapterPages, pageOptions);
       const hasImages = pageParts.length > 0;
       const topicsContext = this.formatTopicsContext(chapterMeta, pageParts.length);
 
@@ -383,8 +442,8 @@ CRITICAL RULES FOR "svg_illustration":
      * @param {Blob} studentAudioBlob - recorded voice blob (optional if text provided)
      * @returns {Promise<Object>} { student_question_transcript, direct_answer, step_by_step_explanation, teacher_narration, fun_fact, svg_diagram }
      */
-    async askTeacher(chapterMeta, chapterPages, studentTextPrompt = '', studentAudioBlob = null, pageOptions = {}, conversationHistory = []) {
-      const pageParts = this.prepareVisualPageParts(chapterPages, pageOptions);
+    async askTeacher(chapterMeta, chapterPages, studentTextPrompt = '', studentAudioBlob = null, pageOptions = {}, conversationHistory = [], fastMode = true) {
+      const pageParts = await this.prepareVisualPageParts(chapterPages, pageOptions);
       const hasImages = pageParts.length > 0;
       const topicsContext = this.formatTopicsContext(chapterMeta, pageParts.length);
       const userParts = [...pageParts];
@@ -429,11 +488,11 @@ OUTPUT JSON SCHEMA:
     "Step 3: Why this happens or how to remember it"
   ],
   "page_references": [1, 2],
-  "teacher_narration": "A warm, natural spoken explanation (3-4 sentences) that the teacher reads aloud to the child.",
-  "fun_fact": "A fascinating, relatable Indian trivia or memory tip for a Class 5 student.",
-  "svg_diagram": "<svg viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'>...</svg>"
+  "teacher_narration": "${fastMode ? 'A concise, warm spoken explanation (2 sentences) for the child.' : 'A warm, natural spoken explanation (3-4 sentences) that the teacher reads aloud to the child.'}",
+  "fun_fact": "A short, relatable Indian trivia or memory tip for a Class 5 student.",
+  "svg_diagram": ${fastMode ? 'null' : '"<svg viewBox=\'0 0 400 240\' xmlns=\'http://www.w3.org/2000/svg\'>...</svg>"'}
 }
-Note: "svg_diagram" can be an optional mini visual diagram clarifying the answer, or null if unnecessary.
+Note: ${fastMode ? 'FAST MODE IS ON: Keep step_by_step_explanation to 2-3 short, crisp steps and ALWAYS set "svg_diagram" to null for maximum speed (unless the student explicitly asked to draw a diagram).' : '"svg_diagram" can be an optional mini visual diagram clarifying the answer, or null if unnecessary.'}
 `;
 
       userParts.push({ text: promptText });

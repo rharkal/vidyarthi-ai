@@ -39,6 +39,8 @@
     chatHistory: [],
     isTeacherThinking: false,
     isMicRecording: false,
+    askFastMode: true,
+    askPageScopeMode: 'current',
 
     // Tab 4: Mock Test
     quizQuestions: [],
@@ -126,6 +128,7 @@
 
     // Tab 3: Ask Teacher (Voice & Chat)
     DOM.tabAsk = document.getElementById('tab-ask');
+    DOM.askFastModeToggle = document.getElementById('askFastModeToggle');
     DOM.askPageScopeSelect = document.getElementById('askPageScopeSelect');
     DOM.askPageRangeInputs = document.getElementById('askPageRangeInputs');
     DOM.askRangeStart = document.getElementById('askRangeStart');
@@ -443,6 +446,16 @@
     return `${chapterId}::full`;
   }
 
+  function getAskPageSelectionOptions() {
+    return {
+      mode: state.askPageScopeMode || 'current',
+      currentPageIndex: state.currentPageIndex || 0,
+      rangeStart: state.pageScope.rangeStart || 1,
+      rangeEnd: state.pageScope.rangeEnd || 8,
+      maxPages: 8
+    };
+  }
+
   function updateGroundingBanners() {
     const hasPages = (state.activeChapterPages && state.activeChapterPages.length > 0);
     [DOM.learnTopicsOnlyBanner, DOM.askTopicsOnlyBanner, DOM.quizTopicsOnlyBanner].forEach(el => {
@@ -450,13 +463,16 @@
     });
     if (DOM.learnPageScopeSelect) DOM.learnPageScopeSelect.disabled = !hasPages;
     if (DOM.askPageScopeSelect) DOM.askPageScopeSelect.disabled = !hasPages;
-    const showRange = hasPages && state.pageScope.mode === 'range';
-    [DOM.learnPageRangeInputs, DOM.askPageRangeInputs].forEach(box => {
-      if (box) {
-        box.classList.toggle('hidden', !showRange);
-        box.classList.toggle('flex', showRange);
-      }
-    });
+    if (DOM.learnPageRangeInputs) {
+      const showLearnRange = hasPages && state.pageScope.mode === 'range';
+      DOM.learnPageRangeInputs.classList.toggle('hidden', !showLearnRange);
+      DOM.learnPageRangeInputs.classList.toggle('flex', showLearnRange);
+    }
+    if (DOM.askPageRangeInputs) {
+      const showAskRange = hasPages && state.askPageScopeMode === 'range';
+      DOM.askPageRangeInputs.classList.toggle('hidden', !showAskRange);
+      DOM.askPageRangeInputs.classList.toggle('flex', showAskRange);
+    }
   }
 
   function syncPageRangeInputs(start, end) {
@@ -1270,8 +1286,9 @@
         state.activeChapterPages,
         textPrompt,
         audioBlob,
-        getPageSelectionOptions(),
-        state.chatHistory
+        getAskPageSelectionOptions(),
+        state.chatHistory,
+        state.askFastMode
       );
 
       // Update student bubble with transcribed speech if an audio clip was sent
@@ -1918,13 +1935,39 @@
 
   async function testAllApiKeys() {
     if (!window.VidyarthiConfig) return;
-    showToast('Testing all configured API keys against Gemini 3.8 Flash...', 'info');
+
+    // Save any newly pasted keys from the textarea before testing
+    if (DOM.settingsApiKeysTextarea) {
+      const rawKeys = DOM.settingsApiKeysTextarea.value
+        .split(/[\n,;\s]+/)
+        .map(k => k.trim())
+        .filter(k => k.length > 0);
+      window.VidyarthiConfig.saveApiKeys(rawKeys);
+      if (DOM.settingsKeyCountBadge) {
+        DOM.settingsKeyCountBadge.textContent = `${rawKeys.length} Key${rawKeys.length === 1 ? '' : 's'}`;
+      }
+    }
+
+    const keys = window.VidyarthiConfig.getApiKeys ? window.VidyarthiConfig.getApiKeys() : [];
+    if (keys.length === 0) {
+      showToast('Please paste at least one Gemini API key first.', 'warning');
+      return;
+    }
+
+    const activeModel = window.VidyarthiConfig.getModel ? window.VidyarthiConfig.getModel() : 'gemini-3.8-flash';
+    showToast(`Testing ${keys.length} key(s) against ${activeModel}...`, 'info');
 
     const results = await window.VidyarthiConfig.testAllKeys();
     renderKeyPoolStatus();
+    updateKeyBadge();
 
     const okCount = results.filter(r => r.ok).length;
-    showToast(`Tested: ${okCount} of ${results.length} keys are working!`, okCount > 0 ? 'success' : 'error');
+    if (okCount > 0) {
+      showToast(`Tested: ${okCount} of ${results.length} keys are working!`, 'success');
+    } else {
+      const firstErr = results.find(r => !r.ok)?.error || 'Unknown error';
+      showToast(`Key test failed: ${firstErr}`, 'error', 6000);
+    }
   }
 
   // ============================================================
@@ -2171,12 +2214,23 @@
     // 6. Tab 2 Learn Mode Controls
     if (DOM.learnPageScopeSelect) {
       DOM.learnPageScopeSelect.addEventListener('change', (e) => {
-        syncPageScopeControls(e.target.value);
+        state.pageScope.mode = e.target.value || 'full';
+        state.lessonData = null;
+        updateGroundingBanners();
+        if (state.activeTab === 'tab-learn' && state.activeChapter) {
+          onEnterLearnTab();
+        }
+      });
+    }
+    if (DOM.askFastModeToggle) {
+      DOM.askFastModeToggle.addEventListener('change', (e) => {
+        state.askFastMode = Boolean(e.target.checked);
       });
     }
     if (DOM.askPageScopeSelect) {
       DOM.askPageScopeSelect.addEventListener('change', (e) => {
-        syncPageScopeControls(e.target.value);
+        state.askPageScopeMode = e.target.value || 'current';
+        updateGroundingBanners();
       });
     }
     if (DOM.learnRangeStart) {

@@ -138,7 +138,7 @@
         throw new Error('BRAIN_MISSING: Gemini brain or Config is not loaded.');
       }
 
-      const pageParts = window.VidyarthiGemini.prepareVisualPageParts(chapterPages, pageOptions);
+      const pageParts = await window.VidyarthiGemini.prepareVisualPageParts(chapterPages, pageOptions);
       const hasImages = pageParts.length > 0;
       const topicsContext = window.VidyarthiGemini.formatTopicsContext(chapterMeta, hasImages);
 
