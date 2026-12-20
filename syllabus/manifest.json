@@ -1,0 +1,528 @@
+{
+  "version": "1.0.0",
+  "grade": 5,
+  "board": "CBSE",
+  "description": "Comprehensive CBSE Class 5 Syllabus with scanned textbook chapters and workbook modules",
+  "subjects": [
+    {
+      "id": "maths",
+      "name": "Mathematics",
+      "book": "Maths Mela (NCERT) / Math-Magic 5",
+      "icon": "📐",
+      "color": "#3B82F6",
+      "chapters": [
+        {
+          "id": "math_ch01",
+          "chapterNumber": 1,
+          "title": "The Fish Tale",
+          "topics": ["Numbers up to 10 Lakhs & Crores", "Word problems on weight, speed & distance", "Fishermen boat calculations", "Money and banking basics"],
+          "samplePageCount": 16,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch02",
+          "chapterNumber": 2,
+          "title": "Shapes and Angles",
+          "topics": ["Acute, Right and Obtuse angles", "Degree clock & angle tester", "Angles in names and clock hands", "Yoga poses and angles"],
+          "samplePageCount": 14,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch03",
+          "chapterNumber": 3,
+          "title": "How Many Squares?",
+          "topics": ["Grid measurement", "Perimeter and Area of rectangles & triangles", "Square centimetre stamps", "Puzzle pieces"],
+          "samplePageCount": 12,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch04",
+          "chapterNumber": 4,
+          "title": "Parts and Wholes",
+          "topics": ["Fractions representation", "National flags fractions", "Chocolate sharing & rupee coins", "Equivalent fractions"],
+          "samplePageCount": 18,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch05",
+          "chapterNumber": 5,
+          "title": "Does it Look the Same?",
+          "topics": ["Symmetry and reflection", "Mirror halves", "1/2 turn, 1/3 turn, 1/4 turn, 1/6 turn", "Rotational patterns"],
+          "samplePageCount": 15,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch06",
+          "chapterNumber": 6,
+          "title": "Be My Multiple, I'll be Your Factor",
+          "topics": ["Multiples and LCM", "Factors and HCF", "Factor trees", "Common multiples game & dice"],
+          "samplePageCount": 16,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch07",
+          "chapterNumber": 7,
+          "title": "Can You See the Pattern?",
+          "topics": ["Turn patterns and rule finding", "Magic squares & magic hexagons", "Number tricks & palindromes"],
+          "samplePageCount": 12,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch08",
+          "chapterNumber": 8,
+          "title": "Mapping Your Way",
+          "topics": ["Reading aerial maps", "Scale conversion (1 cm = 200 km)", "India Gate & parade routes", "Directions and orientations"],
+          "samplePageCount": 14,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch09",
+          "chapterNumber": 9,
+          "title": "Boxes and Sketches",
+          "topics": ["3D shapes, cubes and nets", "Floor maps and deep drawings", "Matchbox models and isometric views"],
+          "samplePageCount": 10,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch10",
+          "chapterNumber": 10,
+          "title": "Tenths and Hundredths",
+          "topics": ["Decimals in money (paise and rupees)", "Millimetre and centimetre measuring", "Temperature in Indian cities"],
+          "samplePageCount": 16,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch11",
+          "chapterNumber": 11,
+          "title": "Area and its Boundary",
+          "topics": ["Formula for perimeter and area", "Comparing belt lengths", "Thread loop area challenge", "Square plots"],
+          "samplePageCount": 15,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch12",
+          "chapterNumber": 12,
+          "title": "Smart Charts",
+          "topics": ["Tally marks and frequency", "Bar charts and chapati charts (pie charts)", "Family tree and growth chart"],
+          "samplePageCount": 12,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch13",
+          "chapterNumber": 13,
+          "title": "Ways to Multiply and Divide",
+          "topics": ["Bela's method & box multiplication", "Maniratnam cash keeper sums", "Division with remainders", "Word problems on farm workers"],
+          "samplePageCount": 18,
+          "isPreloaded": true
+        },
+        {
+          "id": "math_ch14",
+          "chapterNumber": 14,
+          "title": "How Big? How Heavy?",
+          "topics": ["Volume of marbles and cubes", "Calculating volume (L x B x H)", "Weight comparison (grams and kg)", "Packing boxes challenge"],
+          "samplePageCount": 14,
+          "isPreloaded": true
+        }
+      ]
+    },
+    {
+      "id": "evs",
+      "name": "EVS / The World Around Us (TWAU)",
+      "book": "Looking Around / The World Around Us Class 5",
+      "icon": "🌿",
+      "color": "#10B981",
+      "chapters": [
+        {
+          "id": "evs_ch01",
+          "chapterNumber": 1,
+          "title": "Super Senses",
+          "topics": ["Amazing senses in animals (ants, dogs, eagles)", "Sleeping-waking cycles of animals", "Tiger super senses & national parks in India"],
+          "samplePageCount": 14,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch02",
+          "chapterNumber": 2,
+          "title": "A Snake Charmer's Story",
+          "topics": ["Kalbeliyas community and traditions", "Poisonous snakes of India (Cobra, Common Krait, Russell's Viper, Saw-scaled Viper)", "Snake fangs & antivenom medicine"],
+          "samplePageCount": 10,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch03",
+          "chapterNumber": 3,
+          "title": "From Tasting to Digesting",
+          "topics": ["Tongue taste buds (sweet, sour, salty, bitter)", "Dr. Beaumont's experiment on stomach digestion", "Glucose drip and proper nutrition"],
+          "samplePageCount": 15,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch04",
+          "chapterNumber": 4,
+          "title": "Mangoes Round the Year",
+          "topics": ["Food spoilage and preservation", "Mamidi Tandra (Aam Papad) recipe", "Canning, drying and pickling techniques"],
+          "samplePageCount": 12,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch05",
+          "chapterNumber": 5,
+          "title": "Seeds and Seeds",
+          "topics": ["Seed germination requirements (air, water, warmth)", "Plant that hunts (Pitcher plant)", "Velcro discovery by George Mestral", "Seed dispersal by wind, water, animals"],
+          "samplePageCount": 13,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch06",
+          "chapterNumber": 6,
+          "title": "Every Drop Counts",
+          "topics": ["Ghadsisar lake of Jaisalmer & Johads", "Bawris (Stepwells) of Rajasthan", "Rainwater harvesting techniques and water conservation"],
+          "samplePageCount": 14,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch07",
+          "chapterNumber": 7,
+          "title": "Experiments with Water",
+          "topics": ["Floating and sinking principles", "Dead Sea and high salinity", "Dandi March and salt production from sea water"],
+          "samplePageCount": 11,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch08",
+          "chapterNumber": 8,
+          "title": "A Treat for Mosquitoes",
+          "topics": ["Malaria, Dengue, and Chikungunya", "Ronald Ross mosquito discovery", "Blood tests, Anaemia and Haemoglobin / Iron foods"],
+          "samplePageCount": 13,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch09",
+          "chapterNumber": 9,
+          "title": "Up You Go! (Mountaineering)",
+          "topics": ["Nehru Institute of Mountaineering", "Bachendri Pal first Indian woman on Mt Everest", "Mountaineering equipment, rope knots, and leadership rules"],
+          "samplePageCount": 14,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch10",
+          "chapterNumber": 10,
+          "title": "Walls Tell Stories",
+          "topics": ["Golconda Fort architecture", "Ancient bastions, cannons and water mechanisms", "Preserving historical monuments and museums"],
+          "samplePageCount": 12,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch11",
+          "chapterNumber": 11,
+          "title": "Sunita in Space",
+          "topics": ["Astronaut Sunita Williams space missions", "Gravity and weightlessness in space", "Earth from space, continents and boundaries"],
+          "samplePageCount": 14,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch12",
+          "chapterNumber": 12,
+          "title": "What If It Finishes...?",
+          "topics": ["Fossil fuels: Petrol, Diesel, CNG, LPG", "Refineries and oil extraction", "Pollution and renewable energy (Solar, Wind)"],
+          "samplePageCount": 12,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch13",
+          "chapterNumber": 13,
+          "title": "A Shelter so High!",
+          "topics": ["Leh, Ladakh and cold desert", "Changpa tribe and Pashmina goats/shawls", "Rebo tents and wooden houses with flat mud roofs"],
+          "samplePageCount": 15,
+          "isPreloaded": true
+        },
+        {
+          "id": "evs_ch14",
+          "chapterNumber": 14,
+          "title": "When the Earth Shook!",
+          "topics": ["Earthquakes (Bhuj Gujarat 2001)", "Disaster management and safety drills", "Earthquake resistant houses and relief teams"],
+          "samplePageCount": 12,
+          "isPreloaded": true
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Social Science",
+      "book": "Our Earth and Our World Class 5",
+      "icon": "🌏",
+      "color": "#F59E0B",
+      "chapters": [
+        {
+          "id": "soc_ch01",
+          "chapterNumber": 1,
+          "title": "The Globe - A Model of the Earth",
+          "topics": ["Latitudes (Equator, Tropics, Arctic/Antarctic circles)", "Longitudes and Prime Meridian", "Grid system and locating places"],
+          "samplePageCount": 10,
+          "isPreloaded": true
+        },
+        {
+          "id": "soc_ch02",
+          "chapterNumber": 2,
+          "title": "Maps - Our Guides",
+          "topics": ["Physical, Political and Thematic maps", "Directions, Scale, Signs and Symbols", "Reading a legend/key"],
+          "samplePageCount": 9,
+          "isPreloaded": true
+        },
+        {
+          "id": "soc_ch03",
+          "chapterNumber": 3,
+          "title": "Movements of the Earth",
+          "topics": ["Rotation and Day & Night", "Revolution and Seasons", "Solstices and Equinoxes"],
+          "samplePageCount": 11,
+          "isPreloaded": true
+        },
+        {
+          "id": "soc_ch04",
+          "chapterNumber": 4,
+          "title": "Major Landforms and Water Bodies",
+          "topics": ["Mountains, Plateaus, Plains, Deserts", "Oceans, Seas, Rivers and Lakes", "Continents and Oceans of the world"],
+          "samplePageCount": 12,
+          "isPreloaded": true
+        },
+        {
+          "id": "soc_ch05",
+          "chapterNumber": 5,
+          "title": "India - Physical Features & States",
+          "topics": ["The Northern Mountains (Himalayas)", "The Northern Plains", "The Peninsular Plateau", "Coastal Plains & Islands"],
+          "samplePageCount": 14,
+          "isPreloaded": true
+        },
+        {
+          "id": "soc_ch06",
+          "chapterNumber": 6,
+          "title": "The Freedom Struggle and Our Constitution",
+          "topics": ["Revolt of 1857", "Mahatma Gandhi and Non-violent movement", "Independence 1947 & Dr. B.R. Ambedkar Constitution"],
+          "samplePageCount": 13,
+          "isPreloaded": true
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "book": "Marigold / Mridang Class 5",
+      "icon": "📖",
+      "color": "#8B5CF6",
+      "chapters": [
+        {
+          "id": "eng_ch01",
+          "chapterNumber": 1,
+          "title": "Ice-cream Man & Wonderful Waste!",
+          "topics": ["Rhyming poem comprehension", "Story of Aviyal creation from vegetable scraps in Kerala", "Vocabulary and recipe writing"],
+          "samplePageCount": 12,
+          "isPreloaded": true
+        },
+        {
+          "id": "eng_ch02",
+          "chapterNumber": 2,
+          "title": "Teamwork & Flying Together",
+          "topics": ["Importance of cooperation", "Wise old goose and hunter's trap story", "Panchatantra moral analysis"],
+          "samplePageCount": 14,
+          "isPreloaded": true
+        },
+        {
+          "id": "eng_ch03",
+          "chapterNumber": 3,
+          "title": "My Shadow & Robinson Crusoe",
+          "topics": ["Robert Louis Stevenson poem on shadows", "Robinson Crusoe discovers a footprint on the island", "Creative diary entry"],
+          "samplePageCount": 13,
+          "isPreloaded": true
+        },
+        {
+          "id": "eng_ch04",
+          "chapterNumber": 4,
+          "title": "Crying & My Elder Brother",
+          "topics": ["Premchand's Bade Bhai Sahab adaptation in English", "Hard work vs natural talent", "Idioms and proverbs"],
+          "samplePageCount": 15,
+          "isPreloaded": true
+        },
+        {
+          "id": "eng_ch05",
+          "chapterNumber": 5,
+          "title": "Rip Van Winkle",
+          "topics": ["Story of 20 years asleep in Catskill mountains", "Compound words and past continuous tense"],
+          "samplePageCount": 11,
+          "isPreloaded": true
+        }
+      ]
+    },
+    {
+      "id": "hindi",
+      "name": "Hindi (हिंदी)",
+      "book": "Rimjhim (रिमझिम) / Veena Class 5",
+      "icon": "🪔",
+      "color": "#EC4899",
+      "chapters": [
+        {
+          "id": "hin_ch01",
+          "chapterNumber": 1,
+          "title": "राख की रस्सी (लोककथा)",
+          "topics": ["तिब्बत के मंत्री लोनपो गार की कहानी", "बेटे और होशियार लड़की की सूझबूझ", "कठिन शब्दार्थ एवं मुहावरे"],
+          "samplePageCount": 8,
+          "isPreloaded": true
+        },
+        {
+          "id": "hin_ch02",
+          "chapterNumber": 2,
+          "title": "फ़सलों के त्योहार",
+          "topics": ["मकर संक्रांति, पोंगल, लोहड़ी, बीहू", "भारत में कृषि उत्सवों की विविधता", "अनुच्छेद लेखन"],
+          "samplePageCount": 10,
+          "isPreloaded": true
+        },
+        {
+          "id": "hin_ch03",
+          "chapterNumber": 3,
+          "title": "खिलौनेवाला (कविता - सुभद्रा कुमारी चौहान)",
+          "topics": ["राम-लक्ष्मण और ताड़का प्रसंग", "माँ-बेटे का संवाद", "तुकबंदी और व्याकरण"],
+          "samplePageCount": 7,
+          "isPreloaded": true
+        },
+        {
+          "id": "hin_ch04",
+          "chapterNumber": 4,
+          "title": "नन्हा फ़नकार",
+          "topics": ["दस वर्षीय नक्काशीदार बालक केशव की कथा", "बादशाह अकबर से मुलाकात", "शिल्पकला शब्दावली"],
+          "samplePageCount": 12,
+          "isPreloaded": true
+        },
+        {
+          "id": "hin_ch05",
+          "chapterNumber": 5,
+          "title": "जहाँ चाह वहाँ राह (इला सचानी)",
+          "topics": ["दिव्यांग इला सचानी की काठियावाड़ी कशीदाकारी", "इच्छाशक्ति और स्वावलंबन", "प्रेरणादायक निबंध"],
+          "samplePageCount": 9,
+          "isPreloaded": true
+        }
+      ]
+    },
+    {
+      "id": "marathi",
+      "name": "Marathi (मराठी)",
+      "book": "Sulabhbharati (सुलभभारती) इयत्ता ५ वी",
+      "icon": "🚩",
+      "color": "#EA580C",
+      "chapters": [
+        {
+          "id": "mar_ch01",
+          "chapterNumber": 1,
+          "title": "भारतमाता (गीत)",
+          "topics": ["शांता शेळके यांचे देशप्रेमपर गीत", "शब्दांचे अर्थ आणि भावार्थ", "लयबद्ध वाचन"],
+          "samplePageCount": 6,
+          "isPreloaded": true
+        },
+        {
+          "id": "mar_ch02",
+          "chapterNumber": 2,
+          "title": "बंडूची इजार (विनोदी कथा)",
+          "topics": ["बंडूची इजार चार बोटे कापल्याचा विनोदी प्रसंग", "मराठी म्हणी आणि वाक्प्रचार", "नाट्यीकरण"],
+          "samplePageCount": 8,
+          "isPreloaded": true
+        },
+        {
+          "id": "mar_ch03",
+          "chapterNumber": 3,
+          "title": "माझा अनुभव (कथा)",
+          "topics": ["उन्हाळ्याच्या सुट्टीत आजोळची सफर", "गावचे निसर्गसौंदर्य आणि प्रेमळ माणसे", "चित्रवर्णन"],
+          "samplePageCount": 9,
+          "isPreloaded": true
+        },
+        {
+          "id": "mar_ch04",
+          "chapterNumber": 4,
+          "title": "या काळाच्या भाळावरती (कविता)",
+          "topics": ["उत्तम नागरिक बनण्याचा संदेश", "श्रमप्रतिष्ठा आणि जिद्द"],
+          "samplePageCount": 6,
+          "isPreloaded": true
+        }
+      ]
+    },
+    {
+      "id": "sanskrit",
+      "name": "Sanskrit (संस्कृतम्)",
+      "book": "Deepakam / Ruchira Parichay Class 5",
+      "icon": "🕉️",
+      "color": "#D97706",
+      "chapters": [
+        {
+          "id": "san_ch01",
+          "chapterNumber": 1,
+          "title": "संस्कृत वर्णमाला एवं परिचय",
+          "topics": ["स्वराः व्यञ्जनानि च", "संस्कृत शिष्टाचार (नमस्ते, धन्यवादः, कृपया)", "उच्चारण विधि"],
+          "samplePageCount": 8,
+          "isPreloaded": true
+        },
+        {
+          "id": "san_ch02",
+          "chapterNumber": 2,
+          "title": "शब्द परिचयः (अकारान्त पुल्लिंग / स्त्रीलिंग)",
+          "topics": ["एषः / एषा / एतत् प्रयोगः", "बालकः, गजः, बालिका, लता, पुस्तकम्", "चित्रानुसार वाक्यरचना"],
+          "samplePageCount": 10,
+          "isPreloaded": true
+        },
+        {
+          "id": "san_ch03",
+          "chapterNumber": 3,
+          "title": "धातु परिचयः एवं क्रियापदानि",
+          "topics": ["पठति, लिखति, खादति, धावति, पिबति", "वर्तमानकाल लट् लकार प्रथम पुरुषः"],
+          "samplePageCount": 9,
+          "isPreloaded": true
+        },
+        {
+          "id": "san_ch04",
+          "chapterNumber": 4,
+          "title": "संख्या परिचयः (१ तः २०)",
+          "topics": ["एकम्, द्वे, त्रीणि... विंशतिः", "गणना अभ्यासाः", "श्लोकाः एवं सरल सुभाषित"],
+          "samplePageCount": 8,
+          "isPreloaded": true
+        }
+      ]
+    },
+    {
+      "id": "it",
+      "name": "Information Technology (IT)",
+      "book": "Cyber Beans / Computer Explorers Class 5",
+      "icon": "💻",
+      "color": "#0284C7",
+      "chapters": [
+        {
+          "id": "it_ch01",
+          "chapterNumber": 1,
+          "title": "Evolution and Generations of Computers",
+          "topics": ["Abacus, Napier's Bones, Pascaline, Analytical Engine", "1st to 5th Generation computers", "Microprocessors and AI revolution"],
+          "samplePageCount": 12,
+          "isPreloaded": true
+        },
+        {
+          "id": "it_ch02",
+          "chapterNumber": 2,
+          "title": "Managing Files and Folders (Windows)",
+          "topics": ["File Explorer navigation", "Creating, renaming, moving, and deleting folders", "File extensions and searching files"],
+          "samplePageCount": 11,
+          "isPreloaded": true
+        },
+        {
+          "id": "it_ch03",
+          "chapterNumber": 3,
+          "title": "Fun with Scratch 3.0 Programming",
+          "topics": ["Sprites, Stage, and Blocks Palette", "Motion and Looks blocks", "Creating interactive animations and sounds"],
+          "samplePageCount": 16,
+          "isPreloaded": true
+        },
+        {
+          "id": "it_ch04",
+          "chapterNumber": 4,
+          "title": "Internet Services and Cyber Safety",
+          "topics": ["Search engines, Netiquette and Strong Passwords", "Cyberbullying prevention", "Safe browsing practices for students"],
+          "samplePageCount": 10,
+          "isPreloaded": true
+        }
+      ]
+    }
+  ]
+}
