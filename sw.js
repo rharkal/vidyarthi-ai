@@ -3,7 +3,7 @@
  * Caches core app shell for offline readiness and fast reload.
  */
 
-const CACHE_NAME = 'vidyarthi-ai-v1.2.0';
+const CACHE_NAME = 'vidyarthi-ai-v1.3.0';
 
 const PRECACHE_ASSETS = [
   './',

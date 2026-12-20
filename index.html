@@ -454,9 +454,13 @@
           <p class="text-xs text-slate-500 mt-0.5">Speak via microphone or type your question. Grounded strictly in your active chapter's pages.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold cursor-pointer" title="Faster replies: skips extra SVG drawing and keeps answers crisp">
+            <input type="checkbox" id="askFastModeToggle" checked class="accent-amber-600 rounded" />
+            <span>⚡ Fast Mode</span>
+          </label>
           <select id="askPageScopeSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700" title="Choose which pages Gemini reads for doubts">
+            <option value="current" selected>Current Viewer Page Only (Fastest)</option>
             <option value="full">Full Chapter (up to 8 pages)</option>
-            <option value="current">Current Viewer Page Only</option>
             <option value="range">Custom Page Range</option>
           </select>
           <div id="askPageRangeInputs" class="hidden items-center gap-1 text-xs font-semibold text-slate-600">
